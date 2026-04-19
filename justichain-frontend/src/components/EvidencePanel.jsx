@@ -1,15 +1,13 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import "../styles/evidence.css";
 
 const EvidencePanel = ({ caseId, role, isOpen }) => {
-    const clickTimer = useRef(null);
-    const CLICK_DELAY = 250; // ms
+
     const [evidenceList, setEvidenceList] = useState([]);
     const [summary, setSummary] = useState({});
     const [loading, setLoading] = useState(true);
 
-    // Upload State
     const [file, setFile] = useState(null);
     const [type, setType] = useState("PDF");
     const [desc, setDesc] = useState("");
@@ -22,9 +20,10 @@ const EvidencePanel = ({ caseId, role, isOpen }) => {
     const loadEvidence = async () => {
         try {
             setLoading(true);
-            const res = await axios.get(`http://localhost:5000/api/evidence/${caseId}`, {
-                withCredentials: true
-            });
+            const res = await axios.get(
+                `http://localhost:5000/api/evidence/${caseId}`,
+                { withCredentials: true }
+            );
             setEvidenceList(res.data.evidence);
             setSummary(res.data.summary);
         } catch (err) {
@@ -36,7 +35,11 @@ const EvidencePanel = ({ caseId, role, isOpen }) => {
 
     const handleUpload = async (e) => {
         e.preventDefault();
-        if (!file && type !== "STATEMENT") return alert("Please select a file");
+
+        if (type !== "STATEMENT" && !file) {
+            alert("File required for PDF/Image");
+            return;
+        }
 
         const formData = new FormData();
         formData.append("caseId", caseId);
@@ -46,92 +49,92 @@ const EvidencePanel = ({ caseId, role, isOpen }) => {
 
         try {
             setUploading(true);
-            await axios.post("http://localhost:5000/api/evidence/upload", formData, {
-                withCredentials: true
-            });
 
-            alert("Evidence uploaded & processed by ML!");
+            await axios.post(
+                "http://localhost:5000/api/evidence/upload",
+                formData,
+                { withCredentials: true }
+            );
+
+            alert("Evidence submitted. Awaiting police verification.");
+
             setFile(null);
             setDesc("");
-            loadEvidence(); // Refresh list
+            loadEvidence();
+
         } catch (err) {
-            alert("Upload failed");
+            console.error(err);
+            alert(err?.response?.data?.msg || "Upload failed");
         } finally {
             setUploading(false);
         }
     };
 
-    // Click handling logic
-    const handleCardClick = async (evidenceItem, clickType) => {
-        if (clickType === 'single') {
-            // start timer for single click
-            clickTimer.current = setTimeout(async () => {
-                await sendClickAction(evidenceItem._id, 'single');
-            }, CLICK_DELAY);
-        } else if (clickType === 'double') {
-            // double click cancels single click timer
-            clearTimeout(clickTimer.current);
-            await sendClickAction(evidenceItem._id, 'double');
-        }
-    };
-
-    const sendClickAction = async (evidenceId, action) => {
+    const verifyEvidence = async (id, status) => {
         try {
-            const res = await axios.post('http://localhost:5000/api/evidence/click-action',
-                { evidenceId, action },
+            await axios.post(
+                "http://localhost:5000/api/evidence/police-verify",
+                { evidenceId: id, status },
                 { withCredentials: true }
             );
-            const updated = res.data.evidence;
-            setEvidenceList(prev => prev.map(item => item._id === updated._id ? updated : item));
+
+            loadEvidence();
+
         } catch (err) {
-            console.error('Click action failed', err);
+            console.error("Verification failed", err);
         }
     };
 
     return (
         <div className="evidence-panel">
 
-            {/* HEADER WITH STATS */}
+            {/* HEADER */}
             <div className="evidence-header">
-                <h3>🔎 Evidence & AI Analysis</h3>
-                <div style={{ textAlign: 'right', fontSize: '13px', color: '#64748b' }}>
-                    <span>Total: <b>{summary.totalEvidence || 0}</b></span> |
-                    <span> Avg Score: <b style={{ color: summary.highRiskFlags ? 'red' : 'green' }}>{summary.avgEvidenceScore || 0}</b></span>
+                <h3>🔎 Evidence Dashboard</h3>
+
+                <div style={{ fontSize: "13px", color: "#64748b" }}>
+                    Total: <b>{summary.totalEvidence || 0}</b> |
+                    Avg Score: <b>{summary.avgEvidenceScore || 0}</b>
                 </div>
             </div>
 
-            {/* UPLOAD ZONE (Only for participants) */}
+            {/* UPLOAD */}
             <div className="upload-zone">
-                <h4>📤 Submit New Evidence</h4>
-                <p style={{ fontSize: '13px', color: '#94a3b8', marginBottom: '15px' }}>System will automatically verify authenticity via ML</p>
+                <h4>📤 Submit Evidence</h4>
+                <p style={{ fontSize: "12px", color: "#94a3b8" }}>
+                    Evidence will be verified by Police authority
+                </p>
 
                 <form onSubmit={handleUpload}>
                     <div className="upload-inputs">
-                        <select value={type} onChange={(e) => setType(e.target.value)}>
+
+                        <select
+                            value={type}
+                            onChange={(e) => setType(e.target.value)}
+                        >
                             <option value="PDF">Document (PDF)</option>
-                            <option value="IMAGE">Image (JPG/PNG)</option>
-                            <option value="STATEMENT">Text Statement</option>
+                            <option value="IMAGE">Image</option>
+                            <option value="STATEMENT">Statement</option>
                         </select>
 
                         {type !== "STATEMENT" && (
                             <input
                                 type="file"
                                 onChange={(e) => setFile(e.target.files[0])}
-                                accept={type === 'PDF' ? '.pdf' : 'image/*'}
+                                accept={type === "PDF" ? ".pdf" : "image/*"}
                             />
                         )}
 
                         <input
                             type="text"
-                            placeholder="Brief Description / Statement"
+                            placeholder="Enter description"
                             value={desc}
                             onChange={(e) => setDesc(e.target.value)}
                             required
-                            style={{ flex: 1 }}
                         />
 
-                        <button type="submit" className="btn-upload" disabled={uploading}>
-                            {uploading ? "Analyzing..." : "Upload & Analyze"}
+                        <button disabled={uploading}>
+                            {uploading ? "Uploading..." : "Upload"}
                         </button>
                     </div>
                 </form>
@@ -139,59 +142,140 @@ const EvidencePanel = ({ caseId, role, isOpen }) => {
 
             {/* EVIDENCE LIST */}
             <div className="evidence-grid">
+
                 {loading && <p>Loading evidence...</p>}
-                {!loading && evidenceList.length === 0 && <p className="text-center">No evidence submitted yet.</p>}
+
+                {!loading && evidenceList.length === 0 && (
+                    <p>No evidence submitted yet.</p>
+                )}
 
                 {evidenceList.map((e) => (
-                    <div key={e._id}
-                        className={`evidence-card ${e.status === 'WRONG_DOCUMENT' ? 'status-wrong_document' : e.status === 'VERIFIED_CORRECT' ? 'status-verified_correct' : ''}`}
-                        onClick={() => handleCardClick(e, 'single')}
-                        onDoubleClick={() => handleCardClick(e, 'double')}>
-                        {/* STATUS BADGE */}
-                        <div className={`status-indicator status-${e.status.toLowerCase()}`}>
+
+                    <div key={e._id} className="evidence-card">
+
+                        {/* STATUS */}
+                        <div className={`status-indicator status-${e.status?.toLowerCase()}`}>
                             {e.status}
+                        </div>
+
+                        {/* BADGE */}
+                        <div
+                            style={{
+                                marginBottom: "6px",
+                                padding: "4px 10px",
+                                borderRadius: "999px",
+                                fontSize: "11px",
+                                fontWeight: 600,
+                                display: "inline-block",
+                                background:
+                                    e.status === "VERIFIED"
+                                        ? "rgba(52,211,153,0.12)"
+                                        : e.status === "REJECTED"
+                                            ? "rgba(248,113,113,0.12)"
+                                            : "rgba(251,191,36,0.12)",
+                                color:
+                                    e.status === "VERIFIED"
+                                        ? "#34d399"
+                                        : e.status === "REJECTED"
+                                            ? "#f87171"
+                                            : "#fbbf24",
+                                border: "1px solid currentColor"
+                            }}
+                        >
+                            {e.status === "VERIFIED"
+                                ? "✅ Verified"
+                                : e.status === "REJECTED"
+                                    ? "❌ Rejected"
+                                    : "⚠ Pending / Suspicious"}
                         </div>
 
                         {/* PREVIEW */}
                         <div className="evidence-preview">
-                            {e.type === 'PDF' ? '📄' : e.type === 'IMAGE' ? '🖼️' : '📝'}
+                            {e.type === "PDF"
+                                ? "📄"
+                                : e.type === "IMAGE"
+                                    ? "🖼️"
+                                    : "📝"}
                         </div>
 
                         {/* CONTENT */}
                         <div className="evidence-info">
+
                             <h4>{e.description || "No description"}</h4>
+
                             <div className="meta-badges">
-                                <span className={`badge ${e.type.toLowerCase()}`}>{e.type}</span>
-                                <span className="badge">{e.uploadedBy?.role || "Unknown"}</span>
+                                <span className="badge">
+                                    {e.type}
+                                </span>
+
+                                <span className="badge">
+                                    {(e.uploaderRole || "unknown").toUpperCase()}
+                                </span>
                             </div>
 
-                            {/* AI SCORE BOX */}
+                            {/* ML SCORE */}
                             <div className="ml-score-box">
+
                                 <div className="score-row">
                                     <span>Authenticity</span>
-                                    <span>{Math.round((e.mlScores?.authenticityScore || 0) * 100)}%</span>
+                                    <span>
+                                        {Math.round((e.mlScores?.authenticityScore || 0) * 100)}%
+                                    </span>
                                 </div>
+
                                 <div className="score-row">
                                     <span>Consistency</span>
-                                    <span>{Math.round((e.mlScores?.consistencyScore || 0) * 100)}%</span>
+                                    <span>
+                                        {Math.round((e.mlScores?.consistencyScore || 0) * 100)}%
+                                    </span>
                                 </div>
+
                                 <div className="main-score">
-                                    <span>AI TRUST SCORE</span>
-                                    <span>{e.mlScores?.finalEvidenceScore || 0} / 1.0</span>
+                                    <span>AI TRUST</span>
+                                    <span>
+                                        {e.mlScores?.finalEvidenceScore || 0}
+                                    </span>
                                 </div>
+
                             </div>
 
-                            <div style={{ marginTop: '10px', fontSize: '11px', color: '#94a3b8', display: 'flex', justifyContent: 'space-between' }}>
-                                {e.filePath && (
-                                    <a href={`http://localhost:5000/${e.filePath}`} target="_blank" rel="noreferrer" style={{ color: '#3b82f6' }}>
-                                        View File
-                                    </a>
-                                )}
-                                <span>{new Date(e.createdAt).toLocaleDateString()}</span>
+                            {/* FILE LINK */}
+                            {e.filePath && (
+                                <a
+                                    href={`http://localhost:5000/${e.filePath}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    View File
+                                </a>
+                            )}
+
+                            {/* POLICE ACTIONS */}
+                            {role === "police" && (
+                                <div style={{ marginTop: "10px", display: "flex", gap: "6px" }}>
+                                    <button onClick={() => verifyEvidence(e._id, "VERIFIED")}>
+                                        ✔ Verify
+                                    </button>
+
+                                    <button onClick={() => verifyEvidence(e._id, "REJECTED")}>
+                                        ❌ Reject
+                                    </button>
+
+                                    <button onClick={() => verifyEvidence(e._id, "SUSPICIOUS")}>
+                                        ⚠ Suspicious
+                                    </button>
+                                </div>
+                            )}
+
+                            <div style={{ fontSize: "11px", color: "#94a3b8" }}>
+                                {new Date(e.createdAt).toLocaleString()}
                             </div>
+
                         </div>
+
                     </div>
                 ))}
+
             </div>
 
         </div>

@@ -4,6 +4,7 @@ import axios from "axios";
 import "../styles/courtroom.css";
 import EvidencePanel from "../components/EvidencePanel";
 
+
 const socket = io("http://localhost:5000", {
   withCredentials: true,
   transports: ["websocket"]
@@ -92,7 +93,7 @@ function Courtroom() {
       if (decisionData.verdict === "CITIZEN_WINS") msg = "Judgment: Citizen won the case!";
       else if (decisionData.verdict === "OPPONENT_WINS") msg = "Judgment: Opponent won the case!";
       else if (decisionData.verdict === "PENDING") msg = "Judgment: Judge scheduled the next hearing.";
-      
+
       alert(msg);
       window.location.href = `/hearings/${caseId}`;
     });
@@ -145,60 +146,38 @@ function Courtroom() {
     }
   };
 
-  // ===============================
-  // AI SUGGESTION FUNCTION
-  // ===============================
   const generateAISuggestion = async () => {
     try {
-      console.log("🤖 Requesting AI Suggestion...");
-
       const res = await axios.post(
         `http://localhost:5000/api/judge/ai-suggestion/${caseId}`,
         {},
         { withCredentials: true }
       );
 
-      console.log("📡 Full API Response:", res.data);
-
-      // Extract the full ML analysis from the response
       const mlAnalysis = res.data?.mlAnalysis;
+      const storedAnalysis = res.data?.storedAnalysis;
 
-      if (!mlAnalysis) {
-        alert("AI returned empty response");
+      if (!mlAnalysis || !storedAnalysis) {
+        alert("AI response invalid");
         return;
       }
 
-      console.log("🤖 Parsed ML Analysis:", mlAnalysis);
+      // Save to localStorage with case-specific key to prevent data collision
+      localStorage.setItem(
+        `ml_output_${caseId}`,
+        JSON.stringify({ mlAnalysis, storedAnalysis })
+      );
+
       setMlData(mlAnalysis);
-      alert("🤖 AI Suggestion Generated Successfully");
+
+      alert("🤖 AI Suggestion Ready!");
+
     } catch (err) {
-      console.error("❌ AI suggestion error:", err);
-      if (err.response) {
-        console.error("Server Error:", err.response.data);
-      }
+      console.error(err);
       alert("AI suggestion failed");
     }
   };
 
-  // Helper to render a field that could be string or object
-  const renderField = (value) => {
-    if (value === null || value === undefined) return null;
-    if (typeof value === "string") return <p style={{ background: "#1f2937", padding: "10px", borderRadius: "4px" }}>{value}</p>;
-    if (typeof value === "object") {
-      // For objects, display as pretty JSON or iterate over keys
-      return (
-        <div style={{ background: "#1f2937", padding: "10px", borderRadius: "4px" }}>
-          {Object.entries(value).map(([key, val]) => (
-            <div key={key} style={{ marginBottom: "5px" }}>
-              <strong style={{ color: "#9ca3af", textTransform: "capitalize" }}>{key.replace(/_/g, " ")}:</strong>{" "}
-              {typeof val === "object" ? JSON.stringify(val) : String(val)}
-            </div>
-          ))}
-        </div>
-      );
-    }
-    return <p>{String(value)}</p>;
-  };
 
   if (error) return (
     <div className="error-container">
@@ -330,89 +309,47 @@ function Courtroom() {
               🤖 Generate ML Suggestion
             </button>
 
+            {/* ── View AI Analysis button (shown only after ML data is ready) ── */}
             {mlData && (
               <div style={{
-                background: "#111827",
-                padding: "20px",
-                borderRadius: "8px",
-                marginBottom: "20px",
-                borderLeft: "5px solid #6366f1",
-                color: "white",
-                fontFamily: "Arial, sans-serif"
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                padding: "14px 20px",
+                background: "rgba(99,102,241,0.1)",
+                border: "1px solid rgba(99,102,241,0.35)",
+                borderRadius: "10px",
+                marginBottom: "20px"
               }}>
-                <h3 style={{ color: "#a5b4fc", marginBottom: "15px" }}>
-                  🤖 AI Judicial Assistant – Full Analysis
-                </h3>
-
-                {/* Case Summary */}
-                {mlData.case_summary && (
-                  <div style={{ marginBottom: "15px" }}>
-                    <strong style={{ color: "#9ca3af" }}>📄 Case Summary</strong>
-                    {renderField(mlData.case_summary)}
-                  </div>
-                )}
-
-                {/* Statement Analysis */}
-                {mlData.statement_analysis && (
-                  <div style={{ marginBottom: "15px" }}>
-                    <strong style={{ color: "#9ca3af" }}>📝 Statement Analysis</strong>
-                    {renderField(mlData.statement_analysis)}
-                  </div>
-                )}
-
-                {/* Credibility Scores */}
-                {mlData.credibility_scores && (
-                  <div style={{ marginBottom: "15px" }}>
-                    <strong style={{ color: "#9ca3af" }}>⚖️ Credibility Scores</strong>
-                    <div style={{ display: "flex", gap: "20px", marginTop: "5px" }}>
-                      <div style={{ background: "#1f2937", padding: "8px 15px", borderRadius: "4px" }}>
-                        Citizen: <span style={{ fontWeight: "bold", color: "#34d399" }}>{mlData.credibility_scores.citizen}</span>
-                      </div>
-                      <div style={{ background: "#1f2937", padding: "8px 15px", borderRadius: "4px" }}>
-                        Opponent: <span style={{ fontWeight: "bold", color: "#f87171" }}>{mlData.credibility_scores.opponent}</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Evidence Analysis */}
-                {mlData.evidence_analysis && (
-                  <div style={{ marginBottom: "15px" }}>
-                    <strong style={{ color: "#9ca3af" }}>📊 Evidence Strength</strong>
-                    <div style={{ background: "#1f2937", padding: "8px 15px", borderRadius: "4px", marginTop: "5px" }}>
-                      Score: <span style={{ fontWeight: "bold", color: "#fbbf24" }}>{mlData.evidence_analysis.strength}</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* Contradiction Analysis */}
-                {mlData.contradiction_analysis && (
-                  <div style={{ marginBottom: "15px" }}>
-                    <strong style={{ color: "#9ca3af" }}>⚠️ Contradiction Detected</strong>
-                    <div style={{ background: "#1f2937", padding: "8px 15px", borderRadius: "4px", marginTop: "5px" }}>
-                      {mlData.contradiction_analysis.detected ? "Yes" : "No"}
-                    </div>
-                  </div>
-                )}
-
-                {/* Decision Fusion */}
-                {mlData.decision_fusion && (
-                  <div style={{ marginBottom: "15px" }}>
-                    <strong style={{ color: "#9ca3af" }}>⚡ Decision Fusion</strong>
-                    <div style={{ background: "#1f2937", padding: "10px", borderRadius: "4px", marginTop: "5px" }}>
-                      <p><strong>Winner:</strong> {mlData.decision_fusion.winner}</p>
-                      <p><strong>Explanation:</strong> {mlData.decision_fusion.explanation}</p>
-                    </div>
-                  </div>
-                )}
-
-                {/* AI Suggestion (Gemini) */}
-                {mlData.ai_suggestion && (
-                  <div style={{ marginBottom: "15px" }}>
-                    <strong style={{ color: "#9ca3af" }}> Suggestion</strong>
-                    {renderField(mlData.ai_suggestion)}
-                  </div>
-                )}
+                <span style={{ fontSize: "1.4rem" }}>✅</span>
+                <div style={{ flex: 1 }}>
+                  <p style={{ margin: 0, color: "#a5b4fc", fontWeight: 600, fontSize: "0.9rem" }}>
+                    AI Analysis Ready
+                  </p>
+                  <p style={{ margin: 0, color: "#64748b", fontSize: "0.78rem" }}>
+                    Contradiction matrix · Credibility scores · Verdict computed
+                  </p>
+                </div>
+                <button
+                  onClick={() => { window.open(`/ml-output/${caseId}`, "_blank"); }}
+                  style={{
+                    background: "linear-gradient(135deg,#6366f1,#818cf8)",
+                    color: "white",
+                    padding: "10px 20px",
+                    border: "none",
+                    borderRadius: "8px",
+                    cursor: "pointer",
+                    fontWeight: 700,
+                    fontSize: "0.85rem",
+                    letterSpacing: "0.02em",
+                    boxShadow: "0 4px 14px rgba(99,102,241,0.4)",
+                    transition: "opacity 0.2s"
+                  }}
+                  onMouseEnter={e => e.target.style.opacity = "0.85"}
+                  onMouseLeave={e => e.target.style.opacity = "1"}
+                >
+                  📊 View AI Analysis
+                </button>
               </div>
             )}
 

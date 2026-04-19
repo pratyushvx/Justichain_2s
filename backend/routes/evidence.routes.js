@@ -34,9 +34,9 @@ const storage = multer.diskStorage({
         cb(
             null,
             file.fieldname +
-                "-" +
-                uniqueSuffix +
-                path.extname(file.originalname)
+            "-" +
+            uniqueSuffix +
+            path.extname(file.originalname)
         );
     },
 });
@@ -54,7 +54,8 @@ router.post("/upload", auth, upload.single("file"), async (req, res) => {
     try {
         const { caseId, type, description } = req.body;
 
-        if (!req.file && type !== "STATEMENT") {
+        // ✅ SAFE VALIDATION (fix for opponent issue)
+        if (type !== "STATEMENT" && !req.file) {
             return res
                 .status(400)
                 .json({ msg: "File is required for this evidence type" });
@@ -63,10 +64,14 @@ router.post("/upload", auth, upload.single("file"), async (req, res) => {
         const c = await Case.findOne({ caseId });
         if (!c) return res.status(404).json({ msg: "Case not found" });
 
+        // ✅ SAFE USER HANDLING
+        const userId = req.user?.id || null;
+        const userRole = req.user?.role || "opponent";
+
         const newEvidence = await Evidence.create({
             caseId,
-            uploadedBy: req.user.id,
-            uploaderRole: req.user.role,
+            uploadedBy: userId,
+            uploaderRole: userRole,
             type,
             description,
             filePath: req.file ? req.file.path : null,
@@ -75,11 +80,11 @@ router.post("/upload", auth, upload.single("file"), async (req, res) => {
                 type === "STATEMENT" ? description : null,
             metadata: req.file
                 ? {
-                      mimeType: req.file.mimetype,
-                      sizeKB: Math.round(req.file.size / 1024),
-                  }
+                    mimeType: req.file.mimetype,
+                    sizeKB: Math.round(req.file.size / 1024),
+                }
                 : {},
-            status: "ANALYZING",
+            status: "PENDING_VERIFICATION",
             mlScores: {},
         });
 
@@ -95,6 +100,7 @@ router.post("/upload", auth, upload.single("file"), async (req, res) => {
             success: true,
             evidence: newEvidence,
         });
+
     } catch (err) {
         console.error("Upload Error:", err);
         res.status(500).json({ msg: "Server Error" });
@@ -102,63 +108,36 @@ router.post("/upload", auth, upload.single("file"), async (req, res) => {
 });
 
 /* =======================================================
-   CLICK ACTION (Auto validation based on text length)
+   POLICE VERIFY EVIDENCE
 ======================================================= */
 
-router.post("/click-action", auth, async (req, res) => {
+router.post("/police-verify", auth, async (req, res) => {
     try {
-        const { evidenceId } = req.body;
-
-        if (!evidenceId) {
-            return res
-                .status(400)
-                .json({ msg: "evidenceId required" });
+        // ✅ Only police allowed
+        if (req.user?.role !== "police") {
+            return res.status(403).json({ msg: "Only police can verify evidence" });
         }
 
-        const evidence = await Evidence.findById(evidenceId);
-        if (!evidence) {
-            return res
-                .status(404)
-                .json({ msg: "Evidence not found" });
+        const { evidenceId, status } = req.body;
+
+        if (!["VERIFIED", "REJECTED", "SUSPICIOUS"].includes(status)) {
+            return res.status(400).json({ msg: "Invalid status" });
         }
 
-        const textContent =
-            evidence.extractedText ||
-            evidence.description ||
-            "";
+        const updated = await Evidence.findByIdAndUpdate(
+            evidenceId,
+            {
+                status,
+                verifiedBy: req.user.id,
+                verifiedAt: new Date()
+            },
+            { new: true }
+        );
 
-        let newStatus;
-        let newScore;
+        res.json({ success: true, evidence: updated });
 
-        if (textContent.trim().length > 4) {
-            newStatus = "VERIFIED_CORRECT";
-            newScore = 0.95;
-        } else {
-            newStatus = "WRONG_DOCUMENT";
-            newScore = 0.2;
-        }
-
-        const updatedEvidence =
-            await Evidence.findByIdAndUpdate(
-                evidenceId,
-                {
-                    $set: {
-                        status: newStatus,
-                        mlScores: {
-                            ...(evidence.mlScores || {}),
-                            authenticityScore: newScore,
-                        },
-                    },
-                },
-                { new: true }
-            );
-
-        res.json({
-            success: true,
-            evidence: updatedEvidence,
-        });
     } catch (err) {
-        console.error("Click Action Error:", err);
+        console.error("Police Verify Error:", err);
         res.status(500).json({ msg: "Server Error" });
     }
 });
@@ -185,6 +164,7 @@ router.get("/:caseId", auth, async (req, res) => {
             evidence: evidenceList,
             summary: c?.evidenceSummary || {},
         });
+
     } catch (err) {
         console.error("Fetch Evidence Error:", err);
         res.status(500).json({ msg: "Server Error" });

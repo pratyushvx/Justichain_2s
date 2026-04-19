@@ -380,9 +380,7 @@ router.post("/add-opponent", async (req, res) => {
 
 // ================= AI SUGGESTION =================
 router.post("/ai-suggestion/:caseId", async (req, res) => {
-
   try {
-
     const { caseId } = req.params;
 
     const c = await Case.findOne({ caseId })
@@ -391,6 +389,9 @@ router.post("/ai-suggestion/:caseId", async (req, res) => {
 
     if (!c) return res.status(404).json({ msg: "Case not found" });
 
+    // ---------------------------
+    // HEARINGS HISTORY
+    // ---------------------------
     const hearingsHistory = c.hearings.map(h => ({
       hearingId: h.hearingId,
       hearingDate: h.hearingDate,
@@ -406,6 +407,9 @@ router.post("/ai-suggestion/:caseId", async (req, res) => {
     const evidenceSnapshot = session?.evidenceSnapshot || [];
     const adminReview = session?.adminReview || null;
 
+    // ---------------------------
+    // EVIDENCE FORMAT
+    // ---------------------------
     const evidenceDocs = await Evidence.find({ caseId: c.caseId });
 
     const evidenceForML = evidenceDocs.map(e => ({
@@ -415,22 +419,26 @@ router.post("/ai-suggestion/:caseId", async (req, res) => {
       submitter: e.uploaderRole || "unknown"
     }));
 
-    const payload = {
+    // ---------------------------
+    // PAYLOAD TO FLASK
+    // ---------------------------
+    const hearingNumber = c.hearings.filter(h => !h.isOpen).length + 1; // current hearing number
 
+    const payload = {
       caseId: c.caseId,
       citizenId: c.citizenId,
       opponent: c.opponent,
       policeId: c.policeId,
-
+      hearingNumber,
       hearings: hearingsHistory,
       messages: statements,
-
       evidence: evidenceForML,
       evidenceSnapshot,
-      adminReview
-
+      adminReview,
+      previousMlAnalyses: c.mlAnalyses || []  // ✅ ADD THIS LINE
     };
 
+    // 🔥 CALL ML SERVER
     const mlResponse = await axios.post(
       "http://localhost:8000/predict",
       payload
@@ -438,40 +446,107 @@ router.post("/ai-suggestion/:caseId", async (req, res) => {
 
     const mlData = mlResponse.data;
 
+    // ================= DELTA SYSTEM =================
+
+    const prevAnalysis = c.mlAnalyses?.length
+      ? c.mlAnalyses[c.mlAnalyses.length - 1]
+      : null;
+
+    // ✅ BASE SCORE (START FROM 0.5)
+    const baseCitizen = prevAnalysis?.citizenCredibility ?? 0.5;
+    const baseOpponent = prevAnalysis?.opponentCredibility ?? 0.5;
+
+    // ✅ DELTA FROM AI — capped to ±0.35 per hearing to enforce multi-hearing progression
+    const MAX_DELTA = 0.35;
+    const deltaCitizen = Math.max(-MAX_DELTA, Math.min(MAX_DELTA, mlData.delta_scores?.citizen ?? 0));
+    const deltaOpponent = Math.max(-MAX_DELTA, Math.min(MAX_DELTA, mlData.delta_scores?.opponent ?? 0));
+
+    // ✅ APPLY DELTA
+    let finalCitizen = baseCitizen + deltaCitizen;
+    let finalOpponent = baseOpponent + deltaOpponent;
+
+    // ✅ CLAMP BETWEEN 0 AND 1
+    finalCitizen = Math.max(0, Math.min(1, finalCitizen));
+    finalOpponent = Math.max(0, Math.min(1, finalOpponent));
+
+    // ================= FINAL DECISION (deterministic priority chain) =================
+    //
+    // Rule priority:
+    //   1. Both strong (≥0.85)    → NEXT_HEARING (tie-breaker)
+    //   2. Citizen wins            → CITIZEN_WINS
+    //   3. Opponent wins           → OPPONENT_WINS
+    //   4. Citizen collapses       → CITIZEN_LOSES
+    //   5. Opponent collapses      → OPPONENT_LOSES
+    //   6. Default                 → NEXT_HEARING
+    //
+    let finalVerdict;
+
+    if (finalCitizen >= 0.85 && finalOpponent >= 0.85) {
+      finalVerdict = "NEXT_HEARING";      // both credible → more evidence needed
+    } else if (finalCitizen >= 0.85) {
+      finalVerdict = "CITIZEN_WINS";
+    } else if (finalOpponent >= 0.85) {
+      finalVerdict = "OPPONENT_WINS";
+    } else if (finalCitizen <= 0.30 && finalOpponent > 0.30) {
+      finalVerdict = "CITIZEN_LOSES";
+    } else if (finalOpponent <= 0.30 && finalCitizen > 0.30) {
+      finalVerdict = "OPPONENT_LOSES";
+    } else {
+      finalVerdict = "NEXT_HEARING";      // inconclusive — continue proceedings
+    }
+
+    // ---------------------------
+    // HEARING INDEX
+    // ---------------------------
     const activeHearingIndex =
       c.hearings.findIndex(h => h.isOpen);
 
+    // ================= FINAL ANALYSIS =================
     const analysis = {
-
       timestamp: new Date(),
       hearingNumber: activeHearingIndex + 1,
 
-      citizenCredibility: mlData.credibility_scores?.citizen,
-      opponentCredibility: mlData.credibility_scores?.opponent,
+      // 🔥 FINAL SCORES (SYSTEM CALCULATED)
+      citizenCredibility: finalCitizen,
+      opponentCredibility: finalOpponent,
 
-      evidenceStrength: mlData.evidence_analysis?.strength,
+      // 🔥 CONTRADICTION
       contradictionDetected:
-        mlData.contradiction_analysis?.detected,
+        mlData.contradiction_analysis?.detected || false,
 
-      winner: mlData.decision_fusion?.winner,
-      explanation: mlData.decision_fusion?.explanation,
+      contradictionDetails:
+        mlData.contradiction_analysis?.details || {},
 
+      // 🔥 FINAL SYSTEM VERDICT (NOT AI)
+      winner: finalVerdict,
+
+      // ML-like confidence (optional)
+      confidence: mlData.decision_fusion?.confidence || 0,
+
+      // 🔥 EXPLAINABLE SCORE LOGS
+      scoreBreakdown: mlData.score_breakdown || [],
+
+      // Raw AI output
       aiSuggestion: mlData.ai_suggestion,
+      verdictStatement: mlData.verdict_statement || "",
+
       fullResponse: mlData
     };
 
+    // ================= SAVE =================
     c.mlAnalyses = c.mlAnalyses || [];
     c.mlAnalyses.push(analysis);
 
     await c.save();
 
+    // ================= RESPONSE =================
     res.json({
       success: true,
-      mlAnalysis: mlData
+      mlAnalysis: mlData,
+      storedAnalysis: analysis
     });
 
   } catch (err) {
-
     console.error(err);
 
     res.status(500).json({
@@ -480,6 +555,5 @@ router.post("/ai-suggestion/:caseId", async (req, res) => {
     });
   }
 });
-
 
 module.exports = router;

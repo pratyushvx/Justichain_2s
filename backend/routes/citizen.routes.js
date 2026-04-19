@@ -231,4 +231,65 @@ router.post("/verify-case", auth, async (req, res) => {
   res.json({ success: true });
 });
 
+// ============================================================
+// ✅ NEW ROUTE — GET CASE SCORES FOR CITIZEN DASHBOARD
+// GET /api/citizen/case-scores/:caseId
+// Returns mlAnalyses history so citizen can see running scores
+// ============================================================
+router.get("/case-scores/:caseId", auth, async (req, res) => {
+  try {
+    if (req.user.role !== "citizen")
+      return res.status(403).json({ msg: "Access denied" });
+
+    const { caseId } = req.params;
+
+    const caseDoc = await Case.findOne({ caseId })
+      .select("caseId title status mlAnalyses hearings citizenId");
+
+    if (!caseDoc)
+      return res.status(404).json({ msg: "Case not found" });
+
+    // Security: only the citizen who owns this case can see scores
+    if (caseDoc.citizenId.toString() !== req.user.id)
+      return res.status(403).json({ msg: "Unauthorized" });
+
+    // Build a clean history array from mlAnalyses
+    const scoreHistory = (caseDoc.mlAnalyses || []).map((m) => ({
+      hearingNumber: m.hearingNumber,
+      timestamp: m.timestamp,
+      citizenScore: m.citizenCredibility,     // running score
+      opponentScore: m.opponentCredibility,    // running score
+      evidenceStrength: m.evidenceStrength,
+      contradictionFound: m.contradictionDetected,
+      hearingWinner: m.winner,
+      confidence: m.aiConfidence,
+      explanation: m.explanation,
+      aiRecommendation: m.aiRecommendation,
+    }));
+
+    // Latest scores = last hearing entry
+    const latest = scoreHistory.length > 0
+      ? scoreHistory[scoreHistory.length - 1]
+      : null;
+
+    return res.json({
+      caseId,
+      title: caseDoc.title,
+      status: caseDoc.status,
+      totalHearings: caseDoc.hearings.length,
+      latestScores: latest ? {
+        citizenScore: latest.citizenScore,
+        opponentScore: latest.opponentScore,
+        hearingWinner: latest.hearingWinner,
+        confidence: latest.confidence,
+      } : null,
+      scoreHistory,  // full array for chart/table
+    });
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ msg: "Failed to fetch scores" });
+  }
+});
+
 module.exports = router;

@@ -1,0 +1,1135 @@
+[
+  {
+    "case_id": "JC-OT-789456-2026-0001",
+    "result": {
+      "case_summary": {
+        "citizen_text": "\u201cI am the lawful owner of the residential property located at [address]. I purchased this property legally in 2021 and have all valid documents. Since January 2024, the opponent has forcefully occupied my property without any legal agreement or permission. I approached the local police station multiple times, but no proper action was taken. I request the court to restore possession of my property and take action against illegal occupation.\u201d",
+        "opponent_text": "No statement provided by opponent.",
+        "lawyer_text": "\u201cMy client is the rightful owner with a registered sale deed. The opponent has no legal documentation supporting possession. Continued illegal occupation violates property rights under law. Police failure to act despite complaints indicates negligence. We request immediate eviction orders and police accountability.\u201d",
+        "police_text": "\u201cThe citizen filed complaints regarding property occupation. However, the matter appeared to be civil in nature, so immediate eviction was not carried out. We advised both parties to approach the court for resolution.\u201d",
+        "evidence": [
+          {
+            "type": "PDF",
+            "description": "Station Diary Entry",
+            "verified": false,
+            "submitter": "police"
+          },
+          {
+            "type": "PDF",
+            "description": "No FIR Registered",
+            "verified": false,
+            "submitter": "police"
+          }
+        ],
+        "hearings": [
+          {
+            "hearingId": "HEARING_1776590355377",
+            "hearingDate": "2026-04-19T09:19:00.000Z",
+            "messages": [
+              {
+                "sender": "SYSTEM",
+                "text": "CITIZEN joined the courtroom",
+                "time": "2:52:58 PM",
+                "_id": "69e49ef2e63e997d9f0d54a4"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "JUDGE joined the courtroom",
+                "time": "2:53:20 PM",
+                "_id": "69e49f08e63e997d9f0d54cc"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "POLICE joined the courtroom",
+                "time": "2:53:44 PM",
+                "_id": "69e49f20e63e997d9f0d54f1"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "LAWYER joined the courtroom",
+                "time": "2:53:48 PM",
+                "_id": "69e49f24e63e997d9f0d550b"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "OPPONENT joined the courtroom",
+                "time": "2:54:27 PM",
+                "_id": "69e49f4be63e997d9f0d5520"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed CITIZEN to speak",
+                "time": "2:55:32 PM",
+                "_id": "69e49f8ce63e997d9f0d5543"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "CITIZEN joined the courtroom",
+                "time": "2:55:43 PM",
+                "_id": "69e49f97e63e997d9f0d5569"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed CITIZEN to speak",
+                "time": "2:55:47 PM",
+                "_id": "69e49f9be63e997d9f0d5574"
+              },
+              {
+                "sender": "citizen",
+                "text": "\u201cI am the lawful owner of the residential property located at [address]. I purchased this property legally in 2021 and have all valid documents. Since January 2024, the opponent has forcefully occupied my property without any legal agreement or permission. I approached the local police station multiple times, but no proper action was taken. I request the court to restore possession of my property and take action against illegal occupation.\u201d",
+                "time": "2:55:51 PM",
+                "_id": "69e49f9fe63e997d9f0d5580"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed LAWYER to speak",
+                "time": "2:56:00 PM",
+                "_id": "69e49fa8e63e997d9f0d5590"
+              },
+              {
+                "sender": "lawyer",
+                "text": "\u201cMy client is the rightful owner with a registered sale deed. The opponent has no legal documentation supporting possession. Continued illegal occupation violates property rights under law. Police failure to act despite complaints indicates negligence. We request immediate eviction orders and police accountability.\u201d",
+                "time": "2:56:04 PM",
+                "_id": "69e49face63e997d9f0d559e"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed OPPONENT to speak",
+                "time": "2:56:15 PM",
+                "_id": "69e49fb7e63e997d9f0d55b1"
+              },
+              {
+                "sender": "opponent",
+                "text": "\u201cI have been living on this property for over 5 years. The citizen allowed me to stay here earlier verbally. I have invested money in maintaining and improving the house. This is not illegal occupation but a mutual understanding. I request the court to recognize my possession rights.\u201d",
+                "time": "2:56:18 PM",
+                "_id": "69e49fbae63e997d9f0d55c1"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed POLICE to speak",
+                "time": "2:56:33 PM",
+                "_id": "69e49fc9e63e997d9f0d55d7"
+              },
+              {
+                "sender": "police",
+                "text": "\u201cThe citizen filed complaints regarding property occupation. However, the matter appeared to be civil in nature, so immediate eviction was not carried out. We advised both parties to approach the court for resolution.\u201d",
+                "time": "2:56:36 PM",
+                "_id": "69e49fcce63e997d9f0d55e9"
+              }
+            ]
+          }
+        ],
+        "adminReview": {
+          "decision": "PENDING",
+          "remarks": ""
+        }
+      },
+      "contradiction_analysis": {
+        "detected": true,
+        "details": {
+          "citizen_vs_opponent": true,
+          "citizen_vs_lawyer": false,
+          "citizen_vs_police": false,
+          "lawyer_vs_opponent": true,
+          "lawyer_vs_police": false,
+          "opponent_vs_police": false
+        }
+      },
+      "credibility_scores": {
+        "citizen": 0.8,
+        "opponent": 0.2,
+        "lawyer": 0.7,
+        "police": 0.9
+      },
+      "delta_scores": {
+        "citizen": 0.6,
+        "opponent": -0.8
+      },
+      "final_scores": {
+        "citizen": 1,
+        "opponent": 0
+      },
+      "decision_fusion": {
+        "winner": "CITIZEN_WINS",
+        "confidence": 1
+      },
+      "score_breakdown": [
+        "Citizen wins contradiction \u2192 +0.4 / Opponent -0.4",
+        "Lawyer vs opponent \u2192 Citizen +0.2",
+        "Opponent fake evidence \u2192 -0.4"
+      ],
+      "ai_suggestion": {
+        "contradictions": {
+          "citizen_vs_opponent": true,
+          "citizen_vs_lawyer": false,
+          "citizen_vs_police": false,
+          "lawyer_vs_opponent": true,
+          "lawyer_vs_police": false,
+          "opponent_vs_police": false
+        },
+        "credibility_scores": {
+          "citizen": 0.8,
+          "opponent": 0.2,
+          "lawyer": 0.7,
+          "police": 0.9
+        },
+        "delta_scores": {
+          "citizen": 0.6,
+          "opponent": -0.8
+        },
+        "final_scores": {
+          "citizen": 1,
+          "opponent": 0
+        },
+        "confidence": 1,
+        "score_breakdown": [
+          "Citizen wins contradiction \u2192 +0.4 / Opponent -0.4",
+          "Lawyer vs opponent \u2192 Citizen +0.2",
+          "Opponent fake evidence \u2192 -0.4"
+        ],
+        "ai_suggestion": {
+          "contradictions": {
+            "citizen_vs_opponent": true,
+            "citizen_vs_lawyer": false,
+            "citizen_vs_police": false,
+            "lawyer_vs_opponent": true,
+            "lawyer_vs_police": false,
+            "opponent_vs_police": false
+          },
+          "credibility": {
+            "citizen": 0.8,
+            "opponent": 0.2,
+            "lawyer": 0.7,
+            "police": 0.9
+          },
+          "evidenceAnalysis": {
+            "citizen": 0.5,
+            "opponent": 0.1,
+            "lawyer": 0.5,
+            "police": 0.7
+          }
+        }
+      }
+    }
+  },
+  {
+    "case_id": "JC-OT-789456-2026-0001",
+    "result": {
+      "case_summary": {
+        "citizen_text": "\u201cI am the lawful owner of the residential property located at [address]. I purchased this property legally in 2021 and have all valid documents. Since January 2024, the opponent has forcefully occupied my property without any legal agreement or permission. I approached the local police station multiple times, but no proper action was taken. I request the court to restore possession of my property and take action against illegal occupation.\u201d",
+        "opponent_text": "No statement provided by opponent.",
+        "lawyer_text": "\u201cMy client is the rightful owner with a registered sale deed. The opponent has no legal documentation supporting possession. Continued illegal occupation violates property rights under law. Police failure to act despite complaints indicates negligence. We request immediate eviction orders and police accountability.\u201d",
+        "police_text": "\u201cThe citizen filed complaints regarding property occupation. However, the matter appeared to be civil in nature, so immediate eviction was not carried out. We advised both parties to approach the court for resolution.\u201d",
+        "evidence": [
+          {
+            "type": "PDF",
+            "description": "Station Diary Entry",
+            "verified": false,
+            "submitter": "police"
+          },
+          {
+            "type": "PDF",
+            "description": "No FIR Registered",
+            "verified": false,
+            "submitter": "police"
+          }
+        ],
+        "hearings": [
+          {
+            "hearingId": "HEARING_1776590355377",
+            "hearingDate": "2026-04-19T09:19:00.000Z",
+            "messages": [
+              {
+                "sender": "SYSTEM",
+                "text": "CITIZEN joined the courtroom",
+                "time": "2:52:58 PM",
+                "_id": "69e49ef2e63e997d9f0d54a4"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "JUDGE joined the courtroom",
+                "time": "2:53:20 PM",
+                "_id": "69e49f08e63e997d9f0d54cc"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "POLICE joined the courtroom",
+                "time": "2:53:44 PM",
+                "_id": "69e49f20e63e997d9f0d54f1"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "LAWYER joined the courtroom",
+                "time": "2:53:48 PM",
+                "_id": "69e49f24e63e997d9f0d550b"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "OPPONENT joined the courtroom",
+                "time": "2:54:27 PM",
+                "_id": "69e49f4be63e997d9f0d5520"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed CITIZEN to speak",
+                "time": "2:55:32 PM",
+                "_id": "69e49f8ce63e997d9f0d5543"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "CITIZEN joined the courtroom",
+                "time": "2:55:43 PM",
+                "_id": "69e49f97e63e997d9f0d5569"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed CITIZEN to speak",
+                "time": "2:55:47 PM",
+                "_id": "69e49f9be63e997d9f0d5574"
+              },
+              {
+                "sender": "citizen",
+                "text": "\u201cI am the lawful owner of the residential property located at [address]. I purchased this property legally in 2021 and have all valid documents. Since January 2024, the opponent has forcefully occupied my property without any legal agreement or permission. I approached the local police station multiple times, but no proper action was taken. I request the court to restore possession of my property and take action against illegal occupation.\u201d",
+                "time": "2:55:51 PM",
+                "_id": "69e49f9fe63e997d9f0d5580"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed LAWYER to speak",
+                "time": "2:56:00 PM",
+                "_id": "69e49fa8e63e997d9f0d5590"
+              },
+              {
+                "sender": "lawyer",
+                "text": "\u201cMy client is the rightful owner with a registered sale deed. The opponent has no legal documentation supporting possession. Continued illegal occupation violates property rights under law. Police failure to act despite complaints indicates negligence. We request immediate eviction orders and police accountability.\u201d",
+                "time": "2:56:04 PM",
+                "_id": "69e49face63e997d9f0d559e"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed OPPONENT to speak",
+                "time": "2:56:15 PM",
+                "_id": "69e49fb7e63e997d9f0d55b1"
+              },
+              {
+                "sender": "opponent",
+                "text": "\u201cI have been living on this property for over 5 years. The citizen allowed me to stay here earlier verbally. I have invested money in maintaining and improving the house. This is not illegal occupation but a mutual understanding. I request the court to recognize my possession rights.\u201d",
+                "time": "2:56:18 PM",
+                "_id": "69e49fbae63e997d9f0d55c1"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed POLICE to speak",
+                "time": "2:56:33 PM",
+                "_id": "69e49fc9e63e997d9f0d55d7"
+              },
+              {
+                "sender": "police",
+                "text": "\u201cThe citizen filed complaints regarding property occupation. However, the matter appeared to be civil in nature, so immediate eviction was not carried out. We advised both parties to approach the court for resolution.\u201d",
+                "time": "2:56:36 PM",
+                "_id": "69e49fcce63e997d9f0d55e9"
+              }
+            ]
+          }
+        ],
+        "adminReview": {
+          "decision": "PENDING",
+          "remarks": ""
+        }
+      },
+      "contradiction_analysis": {
+        "detected": true,
+        "details": {
+          "citizen_vs_opponent": true,
+          "citizen_vs_lawyer": false,
+          "citizen_vs_police": false,
+          "lawyer_vs_opponent": true,
+          "lawyer_vs_police": false,
+          "opponent_vs_police": false
+        }
+      },
+      "credibility_scores": {
+        "citizen": 0.5,
+        "opponent": 0.4,
+        "lawyer": 0.7,
+        "police": 0.6
+      },
+      "delta_scores": {
+        "citizen": -0.2,
+        "opponent": -0.8
+      },
+      "final_scores": {
+        "citizen": 0.3,
+        "opponent": 0
+      },
+      "decision_fusion": {
+        "winner": "CITIZEN_WINS",
+        "confidence": 0.3
+      },
+      "score_breakdown": [
+        "Citizen wins contradiction \u2192 +0.4 / Opponent -0.4",
+        "Lawyer vs opponent \u2192 Citizen +0.2",
+        "Citizen fake evidence \u2192 -0.4",
+        "Opponent fake evidence \u2192 -0.4",
+        "Lawyer fake evidence \u2192 -0.4"
+      ],
+      "ai_suggestion": {
+        "contradictions": {
+          "citizen_vs_opponent": true,
+          "citizen_vs_lawyer": false,
+          "citizen_vs_police": false,
+          "lawyer_vs_opponent": true,
+          "lawyer_vs_police": false,
+          "opponent_vs_police": false
+        },
+        "credibility_scores": {
+          "citizen": 0.5,
+          "opponent": 0.4,
+          "lawyer": 0.7,
+          "police": 0.6
+        },
+        "delta_scores": {
+          "citizen": -0.2,
+          "opponent": -0.8
+        },
+        "final_scores": {
+          "citizen": 0.3,
+          "opponent": 0
+        },
+        "confidence": 0.3,
+        "score_breakdown": [
+          "Citizen wins contradiction \u2192 +0.4 / Opponent -0.4",
+          "Lawyer vs opponent \u2192 Citizen +0.2",
+          "Citizen fake evidence \u2192 -0.4",
+          "Opponent fake evidence \u2192 -0.4",
+          "Lawyer fake evidence \u2192 -0.4"
+        ],
+        "ai_suggestion": {
+          "contradictions": {
+            "citizen_vs_opponent": true,
+            "citizen_vs_lawyer": false,
+            "citizen_vs_police": false,
+            "lawyer_vs_opponent": true,
+            "lawyer_vs_police": false,
+            "opponent_vs_police": false
+          },
+          "credibility": {
+            "citizen": 0.5,
+            "opponent": 0.4,
+            "lawyer": 0.7,
+            "police": 0.6
+          },
+          "evidenceAnalysis": {
+            "citizen": 0.1,
+            "opponent": 0.0,
+            "lawyer": 0.1,
+            "police": 0.7
+          }
+        }
+      }
+    }
+  },
+  {
+    "case_id": "JC-OT-789456-2026-0002",
+    "result": {
+      "case_summary": {
+        "citizen_text": "I am the legal owner of the property. The opponent was a tenant whose agreement expired 6 months ago, but they are refusing to vacate.",
+        "opponent_text": "No statement provided by opponent.",
+        "lawyer_text": "The rental agreement clearly shows termination. Continued occupation is unlawful and violates property rights.",
+        "police_text": "We received complaints but considered this a civil dispute and advised court resolution.",
+        "evidence": [
+          {
+            "type": "PDF",
+            "description": "Registered Sale Deed",
+            "verified": false,
+            "submitter": "citizen"
+          },
+          {
+            "type": "PDF",
+            "description": "Expired Rental Agreement",
+            "verified": false,
+            "submitter": "citizen"
+          }
+        ],
+        "hearings": [
+          {
+            "hearingId": "HEARING_1776598622097",
+            "hearingDate": "2026-04-19T11:37:00.000Z",
+            "messages": [
+              {
+                "sender": "SYSTEM",
+                "text": "JUDGE joined the courtroom",
+                "time": "5:07:04 PM",
+                "_id": "69e4be605588fdd28da027f9"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "CITIZEN joined the courtroom",
+                "time": "5:07:23 PM",
+                "_id": "69e4be735588fdd28da02823"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "POLICE joined the courtroom",
+                "time": "5:07:32 PM",
+                "_id": "69e4be7c5588fdd28da02856"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "LAWYER joined the courtroom",
+                "time": "5:07:35 PM",
+                "_id": "69e4be7f5588fdd28da0286b"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "OPPONENT joined the courtroom",
+                "time": "5:07:59 PM",
+                "_id": "69e4be975588fdd28da0288c"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed CITIZEN to speak",
+                "time": "5:10:18 PM",
+                "_id": "69e4bf225588fdd28da028e3"
+              },
+              {
+                "sender": "citizen",
+                "text": "I am the legal owner of the property. The opponent was a tenant whose agreement expired 6 months ago, but they are refusing to vacate.",
+                "time": "5:10:23 PM",
+                "_id": "69e4bf275588fdd28da028ed"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed LAWYER to speak",
+                "time": "5:10:40 PM",
+                "_id": "69e4bf385588fdd28da028fb"
+              },
+              {
+                "sender": "lawyer",
+                "text": "The rental agreement clearly shows termination. Continued occupation is unlawful and violates property rights.",
+                "time": "5:10:45 PM",
+                "_id": "69e4bf3d5588fdd28da02907"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed OPPONENT to speak",
+                "time": "5:11:01 PM",
+                "_id": "69e4bf4d5588fdd28da02918"
+              },
+              {
+                "sender": "opponent",
+                "text": "I was allowed to stay longer verbally. I have nowhere else to go and have invested in maintaining the property.",
+                "time": "5:11:04 PM",
+                "_id": "69e4bf505588fdd28da02926"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed POLICE to speak",
+                "time": "5:11:20 PM",
+                "_id": "69e4bf605588fdd28da0293a"
+              },
+              {
+                "sender": "police",
+                "text": "We received complaints but considered this a civil dispute and advised court resolution.",
+                "time": "5:11:28 PM",
+                "_id": "69e4bf685588fdd28da0294a"
+              }
+            ]
+          }
+        ],
+        "adminReview": {
+          "decision": "PENDING",
+          "remarks": ""
+        },
+        "hearingNumber": 2
+      },
+      "contradiction_analysis": {
+        "detected": false,
+        "details": {
+          "citizen_vs_opponent": false,
+          "citizen_vs_lawyer": false,
+          "citizen_vs_police": false,
+          "lawyer_vs_opponent": false,
+          "lawyer_vs_police": false,
+          "opponent_vs_police": false
+        }
+      },
+      "credibility_scores": {
+        "citizen": 0.45,
+        "opponent": 0.5,
+        "lawyer": 0.5,
+        "police": 0.5
+      },
+      "delta_scores": {
+        "citizen": -0.195,
+        "opponent": 0.0
+      },
+      "final_scores": {
+        "citizen": 0.305,
+        "opponent": 0.5
+      },
+      "decision_fusion": {
+        "winner": "DETERMINED_BY_NODE",
+        "confidence": 0.2
+      },
+      "score_breakdown": [
+        "Hearing #2 \u2013 65% damping applied",
+        "Citizen evidence: all 2 item(s) UNVERIFIED \u2192 weak -0.30",
+        "Opponent AI evidence score 0.50 \u2192 neutral 0.0",
+        "Lawyer AI evidence score 0.55 \u2192 neutral 0.0",
+        "Police AI score 0.50 \u2192 no significant impact",
+        "After damping \u00d70.65 \u2192 Citizen \u0394=-0.195 / Opponent \u0394=+0.000"
+      ],
+      "ai_suggestion": {
+        "contradictions": {
+          "citizen_vs_opponent": false,
+          "citizen_vs_lawyer": false,
+          "citizen_vs_police": false,
+          "lawyer_vs_opponent": false,
+          "lawyer_vs_police": false,
+          "opponent_vs_police": false
+        },
+        "credibility_scores": {
+          "citizen": 0.45,
+          "opponent": 0.5,
+          "lawyer": 0.5,
+          "police": 0.5
+        },
+        "delta_scores": {
+          "citizen": -0.195,
+          "opponent": 0.0
+        },
+        "final_scores": {
+          "citizen": 0.305,
+          "opponent": 0.5
+        },
+        "confidence": 0.2,
+        "score_breakdown": [
+          "Hearing #2 \u2013 65% damping applied",
+          "Citizen evidence: all 2 item(s) UNVERIFIED \u2192 weak -0.30",
+          "Opponent AI evidence score 0.50 \u2192 neutral 0.0",
+          "Lawyer AI evidence score 0.55 \u2192 neutral 0.0",
+          "Police AI score 0.50 \u2192 no significant impact",
+          "After damping \u00d70.65 \u2192 Citizen \u0394=-0.195 / Opponent \u0394=+0.000"
+        ],
+        "ai_suggestion": {
+          "contradictions": {
+            "citizen_vs_opponent": false,
+            "citizen_vs_lawyer": false,
+            "citizen_vs_police": false,
+            "lawyer_vs_opponent": false,
+            "lawyer_vs_police": false,
+            "opponent_vs_police": false
+          },
+          "credibility": {
+            "citizen": 0.45,
+            "opponent": 0.5,
+            "lawyer": 0.5,
+            "police": 0.5
+          },
+          "evidenceAnalysis": {
+            "citizen": 0.6,
+            "opponent": 0.5,
+            "lawyer": 0.55,
+            "police": 0.5
+          },
+          "reasoning": {
+            "citizen": "The citizen's credibility is slightly reduced due to the submission of unverified evidence.",
+            "opponent": "The opponent's credibility remains neutral as no statement or evidence was provided.",
+            "lawyer": "The lawyer's credibility remains neutral as there is no specific evidence to assess it, apart from their statement supporting the citizen.",
+            "police": "The police's credibility remains neutral as their report is unverified and provides a factual account without taking a stance on the dispute's merits.",
+            "evidence_note": "All submitted evidence remains unverified, significantly limiting its probative value. The opponent provided no statement or evidence."
+          }
+        }
+      }
+    }
+  },
+  {
+    "case_id": "JC-OT-789456-2026-0002",
+    "result": {
+      "case_summary": {
+        "citizen_text": "I am the legal owner of the property. The opponent was a tenant whose agreement expired 6 months ago, but they are refusing to vacate.",
+        "opponent_text": "No statement provided by opponent.",
+        "lawyer_text": "The rental agreement clearly shows termination. Continued occupation is unlawful and violates property rights.",
+        "police_text": "We received complaints but considered this a civil dispute and advised court resolution.",
+        "evidence": [
+          {
+            "type": "PDF",
+            "description": "Registered Sale Deed",
+            "verified": false,
+            "submitter": "citizen"
+          },
+          {
+            "type": "PDF",
+            "description": "Expired Rental Agreement",
+            "verified": false,
+            "submitter": "citizen"
+          }
+        ],
+        "hearings": [
+          {
+            "hearingId": "HEARING_1776598622097",
+            "hearingDate": "2026-04-19T11:37:00.000Z",
+            "messages": [
+              {
+                "sender": "SYSTEM",
+                "text": "JUDGE joined the courtroom",
+                "time": "5:07:04 PM",
+                "_id": "69e4be605588fdd28da027f9"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "CITIZEN joined the courtroom",
+                "time": "5:07:23 PM",
+                "_id": "69e4be735588fdd28da02823"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "POLICE joined the courtroom",
+                "time": "5:07:32 PM",
+                "_id": "69e4be7c5588fdd28da02856"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "LAWYER joined the courtroom",
+                "time": "5:07:35 PM",
+                "_id": "69e4be7f5588fdd28da0286b"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "OPPONENT joined the courtroom",
+                "time": "5:07:59 PM",
+                "_id": "69e4be975588fdd28da0288c"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed CITIZEN to speak",
+                "time": "5:10:18 PM",
+                "_id": "69e4bf225588fdd28da028e3"
+              },
+              {
+                "sender": "citizen",
+                "text": "I am the legal owner of the property. The opponent was a tenant whose agreement expired 6 months ago, but they are refusing to vacate.",
+                "time": "5:10:23 PM",
+                "_id": "69e4bf275588fdd28da028ed"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed LAWYER to speak",
+                "time": "5:10:40 PM",
+                "_id": "69e4bf385588fdd28da028fb"
+              },
+              {
+                "sender": "lawyer",
+                "text": "The rental agreement clearly shows termination. Continued occupation is unlawful and violates property rights.",
+                "time": "5:10:45 PM",
+                "_id": "69e4bf3d5588fdd28da02907"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed OPPONENT to speak",
+                "time": "5:11:01 PM",
+                "_id": "69e4bf4d5588fdd28da02918"
+              },
+              {
+                "sender": "opponent",
+                "text": "I was allowed to stay longer verbally. I have nowhere else to go and have invested in maintaining the property.",
+                "time": "5:11:04 PM",
+                "_id": "69e4bf505588fdd28da02926"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed POLICE to speak",
+                "time": "5:11:20 PM",
+                "_id": "69e4bf605588fdd28da0293a"
+              },
+              {
+                "sender": "police",
+                "text": "We received complaints but considered this a civil dispute and advised court resolution.",
+                "time": "5:11:28 PM",
+                "_id": "69e4bf685588fdd28da0294a"
+              }
+            ]
+          }
+        ],
+        "adminReview": {
+          "decision": "PENDING",
+          "remarks": ""
+        },
+        "hearingNumber": 2
+      },
+      "contradiction_analysis": {
+        "detected": false,
+        "details": {
+          "citizen_vs_opponent": false,
+          "citizen_vs_lawyer": false,
+          "citizen_vs_police": false,
+          "lawyer_vs_opponent": false,
+          "lawyer_vs_police": false,
+          "opponent_vs_police": false
+        }
+      },
+      "credibility_scores": {
+        "citizen": 0.47,
+        "opponent": 0.5,
+        "lawyer": 0.5,
+        "police": 0.5
+      },
+      "delta_scores": {
+        "citizen": -0.195,
+        "opponent": 0.0
+      },
+      "final_scores": {
+        "citizen": 0.305,
+        "opponent": 0.5
+      },
+      "decision_fusion": {
+        "winner": "DETERMINED_BY_NODE",
+        "confidence": 0.2
+      },
+      "score_breakdown": [
+        "Hearing #2 \u2013 65% damping applied",
+        "Citizen evidence: all 2 item(s) UNVERIFIED \u2192 weak -0.30",
+        "Opponent AI evidence score 0.50 \u2192 neutral 0.0",
+        "Lawyer AI evidence score 0.50 \u2192 neutral 0.0",
+        "Police AI score 0.50 \u2192 no significant impact",
+        "After damping \u00d70.65 \u2192 Citizen \u0394=-0.195 / Opponent \u0394=+0.000"
+      ],
+      "ai_suggestion": {
+        "contradictions": {
+          "citizen_vs_opponent": false,
+          "citizen_vs_lawyer": false,
+          "citizen_vs_police": false,
+          "lawyer_vs_opponent": false,
+          "lawyer_vs_police": false,
+          "opponent_vs_police": false
+        },
+        "credibility_scores": {
+          "citizen": 0.47,
+          "opponent": 0.5,
+          "lawyer": 0.5,
+          "police": 0.5
+        },
+        "delta_scores": {
+          "citizen": -0.195,
+          "opponent": 0.0
+        },
+        "final_scores": {
+          "citizen": 0.305,
+          "opponent": 0.5
+        },
+        "confidence": 0.2,
+        "score_breakdown": [
+          "Hearing #2 \u2013 65% damping applied",
+          "Citizen evidence: all 2 item(s) UNVERIFIED \u2192 weak -0.30",
+          "Opponent AI evidence score 0.50 \u2192 neutral 0.0",
+          "Lawyer AI evidence score 0.50 \u2192 neutral 0.0",
+          "Police AI score 0.50 \u2192 no significant impact",
+          "After damping \u00d70.65 \u2192 Citizen \u0394=-0.195 / Opponent \u0394=+0.000"
+        ],
+        "ai_suggestion": {
+          "contradictions": {
+            "citizen_vs_opponent": false,
+            "citizen_vs_lawyer": false,
+            "citizen_vs_police": false,
+            "lawyer_vs_opponent": false,
+            "lawyer_vs_police": false,
+            "opponent_vs_police": false
+          },
+          "credibility": {
+            "citizen": 0.47,
+            "opponent": 0.5,
+            "lawyer": 0.5,
+            "police": 0.5
+          },
+          "evidenceAnalysis": {
+            "citizen": 0.48,
+            "opponent": 0.5,
+            "lawyer": 0.5,
+            "police": 0.5
+          },
+          "reasoning": {
+            "citizen": "The citizen's credibility is slightly reduced due to submitting unverified evidence, which does not positively contribute to their credibility.",
+            "opponent": "The opponent's credibility remains neutral as they provided no statement or evidence in this case.",
+            "lawyer": "The lawyer's credibility remains neutral as their statement aligns with the citizen's account and no issues were identified.",
+            "police": "The police's credibility remains neutral as their report is unverified and no issues were identified.",
+            "evidence_note": "No verified evidence was submitted by any party, and the unverified evidence submitted by the citizen does not strengthen their claims."
+          }
+        }
+      }
+    }
+  },
+  {
+    "case_id": "JC-OT-123456-2026-0001",
+    "result": {
+      "case_summary": {
+        "citizen_text": "",
+        "opponent_text": "No statement provided by opponent.",
+        "lawyer_text": "\"My client paid the full amount including insurance. The showroom had a duty to ensure that the insurance policy was active before handing over the vehicle. Delivering a vehicle without valid insurance is illegal and a clear deficiency in service. The defendant cannot shift responsibility to the consumer when they themselves handled the insurance process.\"",
+        "police_text": "\"On 17th March 2025, a road accident involving the plaintiff\u2019s vehicle was reported. The vehicle sustained front-end damage. Upon routine verification, it was found that the vehicle did not have an active insurance policy at the time of the accident. No third-party injuries were reported.\"",
+        "evidence": [
+          {
+            "type": "PDF",
+            "description": "Shows total payment including insurance amount",
+            "verified": false,
+            "submitter": "police"
+          },
+          {
+            "type": "STATEMENT",
+            "description": "Insurance Company Statement",
+            "verified": false,
+            "submitter": "police"
+          }
+        ],
+        "hearings": [
+          {
+            "hearingId": "HEARING_1776608383560",
+            "hearingDate": "2026-04-19T14:19:00.000Z",
+            "messages": [
+              {
+                "sender": "SYSTEM",
+                "text": "JUDGE joined the courtroom",
+                "time": "7:49:46 PM",
+                "_id": "69e4e482dc1a59c1ca4f858f"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "CITIZEN joined the courtroom",
+                "time": "7:51:16 PM",
+                "_id": "69e4e4dcdc1a59c1ca4f85e2"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "POLICE joined the courtroom",
+                "time": "7:51:24 PM",
+                "_id": "69e4e4e4dc1a59c1ca4f8638"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "OPPONENT joined the courtroom",
+                "time": "7:51:36 PM",
+                "_id": "69e4e4f0dc1a59c1ca4f8650"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "LAWYER joined the courtroom",
+                "time": "7:51:40 PM",
+                "_id": "69e4e4f4dc1a59c1ca4f866e"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed CITIZEN to speak",
+                "time": "7:51:50 PM",
+                "_id": "69e4e4fedc1a59c1ca4f8677"
+              },
+              {
+                "sender": "judge",
+                "text": "\"I purchased the vehicle from Starline Motors on 12th March 2025. The showroom clearly told me that insurance was included in the total price, and I paid the full amount. I trusted them and did not separately verify the insurance documents. After 5 days, my car met with an accident. When I approached the insurance company, they told me no policy existed. I was shocked because I had already paid for it. The showroom misled me and due to their negligence, I had to bear heavy financial loss.\"",
+                "time": "7:51:53 PM",
+                "_id": "69e4e501dc1a59c1ca4f8681"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed OPPONENT to speak",
+                "time": "7:52:04 PM",
+                "_id": "69e4e50cdc1a59c1ca4f868f"
+              },
+              {
+                "sender": "opponent",
+                "text": "\"We sold the vehicle to the plaintiff and provided all necessary documentation. While the invoice included an estimated insurance amount, the insurance policy is subject to successful processing by the insurance company. Due to a technical issue, the insurance policy was not generated. The plaintiff took delivery of the vehicle without confirming the insurance documents. Therefore, responsibility cannot be placed entirely on us.\"",
+                "time": "7:52:07 PM",
+                "_id": "69e4e50fdc1a59c1ca4f869b"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed LAWYER to speak",
+                "time": "7:52:15 PM",
+                "_id": "69e4e517dc1a59c1ca4f86ac"
+              },
+              {
+                "sender": "lawyer",
+                "text": "\"My client paid the full amount including insurance. The showroom had a duty to ensure that the insurance policy was active before handing over the vehicle. Delivering a vehicle without valid insurance is illegal and a clear deficiency in service. The defendant cannot shift responsibility to the consumer when they themselves handled the insurance process.\"",
+                "time": "7:52:19 PM",
+                "_id": "69e4e51bdc1a59c1ca4f86ba"
+              },
+              {
+                "sender": "SYSTEM",
+                "text": "Judge allowed POLICE to speak",
+                "time": "7:52:30 PM",
+                "_id": "69e4e526dc1a59c1ca4f86ce"
+              },
+              {
+                "sender": "police",
+                "text": "\"On 17th March 2025, a road accident involving the plaintiff\u2019s vehicle was reported. The vehicle sustained front-end damage. Upon routine verification, it was found that the vehicle did not have an active insurance policy at the time of the accident. No third-party injuries were reported.\"",
+                "time": "7:52:33 PM",
+                "_id": "69e4e529dc1a59c1ca4f86de"
+              }
+            ]
+          }
+        ],
+        "adminReview": {
+          "decision": "PENDING",
+          "remarks": ""
+        },
+        "hearingNumber": 2
+      },
+      "contradiction_analysis": {
+        "detected": false,
+        "details": {
+          "citizen_vs_opponent": false,
+          "citizen_vs_lawyer": false,
+          "citizen_vs_police": false,
+          "lawyer_vs_opponent": false,
+          "lawyer_vs_police": false,
+          "opponent_vs_police": false,
+          "citizen_internal": false,
+          "opponent_internal": false,
+          "lawyer_internal": false,
+          "police_internal": false
+        }
+      },
+      "credibility_scores": {
+        "citizen": 0.5,
+        "opponent": 0.5,
+        "lawyer": 0.5,
+        "police": 0.5
+      },
+      "delta_scores": {
+        "citizen": 0,
+        "opponent": 0
+      },
+      "final_scores": {
+        "citizen": 0.5,
+        "opponent": 0.5
+      },
+      "decision_fusion": {
+        "winner": "DETERMINED_BY_NODE",
+        "confidence": 0.0
+      },
+      "score_breakdown": [],
+      "ai_suggestion": {
+        "mlAnalysisRecord": {
+          "hearingNumber": 2,
+          "citizenCredibility": 0.5,
+          "opponentCredibility": 0.5,
+          "evidenceStrength": 0.49,
+          "contradictionDetected": false,
+          "winner": "UNDECIDED",
+          "explanation": "This is the second hearing, but without any statements or verified evidence, no significant pattern emerges yet.",
+          "aiPrediction": "UNDECIDED",
+          "aiConfidence": 0.0,
+          "aiEvidenceScore": 0.49,
+          "aiCitizenCredibility": 0.5,
+          "aiOpponentCredibility": 0.5,
+          "aiPoliceReliability": 0.5,
+          "aiContradictionScore": 0.0,
+          "aiRecommendation": "The only evidence submitted was unverified by the police, reducing its probative value.",
+          "verdictStatement": "This hearing involved no statements from any party, resulting in neutral credibility assessments across the board. The police submitted two pieces of unverified evidence that lack substantiation at this stage. As no statements were made or verified evidence presented, no party demonstrates stronger credibility at this juncture.",
+          "aiSuggestion": {
+            "contradictions": {
+              "citizen_vs_opponent": {
+                "exists": false
+              },
+              "citizen_vs_lawyer": {
+                "exists": false
+              },
+              "citizen_vs_police": {
+                "exists": false
+              },
+              "lawyer_vs_opponent": {
+                "exists": false
+              },
+              "lawyer_vs_police": {
+                "exists": false
+              },
+              "opponent_vs_police": {
+                "exists": false
+              },
+              "citizen_internal": {
+                "exists": false
+              },
+              "opponent_internal": {
+                "exists": false
+              },
+              "lawyer_internal": {
+                "exists": false
+              },
+              "police_internal": {
+                "exists": false
+              }
+            },
+            "credibility": {
+              "citizen": 0.5,
+              "opponent": 0.5,
+              "lawyer": 0.5,
+              "police": 0.5
+            },
+            "evidenceAnalysis": {
+              "citizen": 0.5,
+              "opponent": 0.5,
+              "lawyer": 0.5,
+              "police": 0.45
+            },
+            "reasoning": {
+              "citizen": "No statements were made by the citizen in this hearing, resulting in a neutral credibility assessment.",
+              "opponent": "No statements were made by the opponent in this hearing, resulting in a neutral credibility assessment.",
+              "lawyer": "No statements were made by the lawyer in this hearing, resulting in a neutral credibility assessment.",
+              "police": "No statements were made by the police in this hearing, resulting in a neutral credibility assessment.",
+              "evidence_note": "The only evidence submitted was unverified by the police, reducing its probative value.",
+              "pattern_note": "This is the second hearing, but without any statements or verified evidence, no significant pattern emerges yet."
+            }
+          },
+          "fullResponse": {
+            "statement_scores": [],
+            "score_breakdown": [
+              "Hearing #2 \u2013 damping 65% applied",
+              "Citizen AI evidence 0.50 \u2192 neutral 0.0",
+              "Opponent AI evidence 0.50 \u2192 neutral 0.0",
+              "Lawyer AI evidence 0.50 \u2192 neutral 0.0",
+              "Police evidence unverified \u2192 no authority impact",
+              "After damping \u00d70.65 \u2192 Citizen \u0394=+0.000 / Opponent \u0394=+0.000",
+              "First hearing \u2014 base scores set to 0.50",
+              "New running scores \u2192 Citizen: 0.500 / Opponent: 0.500 | Confidence: 0.000"
+            ],
+            "delta_scores": {
+              "citizen": 0.0,
+              "opponent": 0.0
+            }
+          }
+        },
+        "runningScores": {
+          "citizen": 0.5,
+          "opponent": 0.5
+        },
+        "deltaScores": {
+          "citizen": 0.0,
+          "opponent": 0.0
+        },
+        "scoreBreakdown": [
+          "Hearing #2 \u2013 damping 65% applied",
+          "Citizen AI evidence 0.50 \u2192 neutral 0.0",
+          "Opponent AI evidence 0.50 \u2192 neutral 0.0",
+          "Lawyer AI evidence 0.50 \u2192 neutral 0.0",
+          "Police evidence unverified \u2192 no authority impact",
+          "After damping \u00d70.65 \u2192 Citizen \u0394=+0.000 / Opponent \u0394=+0.000",
+          "First hearing \u2014 base scores set to 0.50",
+          "New running scores \u2192 Citizen: 0.500 / Opponent: 0.500 | Confidence: 0.000"
+        ],
+        "contradictions": {
+          "citizen_vs_opponent": false,
+          "citizen_vs_lawyer": false,
+          "citizen_vs_police": false,
+          "lawyer_vs_opponent": false,
+          "lawyer_vs_police": false,
+          "opponent_vs_police": false,
+          "citizen_internal": false,
+          "opponent_internal": false,
+          "lawyer_internal": false,
+          "police_internal": false
+        },
+        "confidence": 0.0,
+        "hearingWinner": "UNDECIDED"
+      }
+    }
+  }
+]

@@ -1,0 +1,589 @@
+/* ═══════════════════════════════════════════
+   MLOutput.css  –  JustiChain AI Report UI
+   Dark theme · Glassmorphism · Animations
+═══════════════════════════════════════════ */
+
+/* ── Reset / Base ── */
+.mlo-wrapper {
+  background: #020617;
+  min-height: 100%;
+  color: #e2e8f0;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  padding: 0 0 48px;
+}
+
+/* ── Header ── */
+.mlo-header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 48px 24px 40px;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.18);
+}
+
+.mlo-header-glow {
+  position: absolute;
+  inset: -60px;
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 45%,
+    rgba(99, 102, 241, 0.18) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.mlo-header-badge {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.18);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #a5b4fc;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.mlo-header-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #c7d2fe 0%, #818cf8 60%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 10px;
+}
+
+.mlo-header-sub {
+  color: #64748b;
+  font-size: 0.88rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ── Grid Layout ── */
+.mlo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 28px 28px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mlo-full-width {
+  grid-column: 1 / -1;
+}
+
+/* ── Glass Card ── */
+.mlo-card {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(99, 102, 241, 0.14);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.4),
+    0 2px 4px -2px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mlo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.05) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.mlo-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.5),
+    0 4px 10px -4px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.mlo-card-sub {
+  color: #475569;
+  font-size: 0.8rem;
+  margin: 0 0 20px;
+}
+
+/* ── Section Title ── */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.section-icon {
+  font-size: 1.2rem;
+}
+
+.section-title h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #c7d2fe;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ── Empty State ── */
+.mlo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 60px 24px;
+  color: #475569;
+}
+
+.mlo-empty-icon {
+  font-size: 3rem;
+  opacity: 0.5;
+}
+
+.mlo-empty p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.mlo-empty-sub {
+  font-size: 0.8rem;
+  color: #334155 !important;
+}
+
+/* ══════════════════════════════════════════
+   1. Contradiction Matrix
+══════════════════════════════════════════ */
+.contradiction-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.badge-detected {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.badge-clear {
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: #6ee7b7;
+}
+
+.matrix-table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.matrix-table th {
+  background: rgba(99, 102, 241, 0.1);
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 10px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.matrix-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 0.2s;
+}
+
+.matrix-row:last-child {
+  border-bottom: none;
+}
+
+.matrix-row:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.matrix-key {
+  padding: 12px 16px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.matrix-table td {
+  padding: 10px 16px;
+}
+
+.matrix-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status-contradiction {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.status-consistent {
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  color: #6ee7b7;
+}
+
+/* ══════════════════════════════════════════
+   2. Bar Chart
+══════════════════════════════════════════ */
+.bars-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 44px;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar-label {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  font-weight: 500;
+  text-align: right;
+}
+
+.bar-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  position: relative;
+}
+
+.bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  border-radius: 999px;
+}
+
+.bar-value {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ══════════════════════════════════════════
+   3. Delta Scores
+══════════════════════════════════════════ */
+.delta-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.delta-chip {
+  flex: 1;
+  min-width: 120px;
+  border: 1.5px solid;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.6);
+  transition: transform 0.2s;
+}
+
+.delta-chip:hover {
+  transform: scale(1.04);
+}
+
+.delta-party {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.delta-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta-indicator {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* ══════════════════════════════════════════
+   4. Final Scores
+══════════════════════════════════════════ */
+.final-scores-grid {
+  display: flex;
+  gap: 16px;
+}
+
+.final-score-chip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid;
+}
+
+.citizen-chip {
+  background: rgba(52, 211, 153, 0.06);
+  border-color: rgba(52, 211, 153, 0.25);
+}
+
+.opponent-chip {
+  background: rgba(248, 113, 113, 0.06);
+  border-color: rgba(248, 113, 113, 0.25);
+}
+
+.fs-label {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fs-value {
+  font-size: 2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+}
+
+/* ══════════════════════════════════════════
+   5. Verdict Card
+══════════════════════════════════════════ */
+.verdict-card {
+  grid-column: 1 / -1;
+  border-width: 1.5px;
+  text-align: center;
+}
+
+.verdict-win {
+  background: rgba(5, 150, 105, 0.08);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.verdict-loss {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.verdict-glow {
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  opacity: 0.25;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.verdict-win .verdict-glow {
+  background: radial-gradient(circle, #059669, transparent 70%);
+}
+
+.verdict-loss .verdict-glow {
+  background: radial-gradient(circle, #dc2626, transparent 70%);
+}
+
+.verdict-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+.verdict-winner {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.text-win {
+  background: linear-gradient(135deg, #059669, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-loss {
+  background: linear-gradient(135deg, #dc2626, #f87171);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.verdict-confidence {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.conf-label {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.conf-bar-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.conf-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.conf-pct {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+  min-width: 34px;
+  text-align: right;
+}
+
+/* ══════════════════════════════════════════
+   6. Score Breakdown
+══════════════════════════════════════════ */
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.breakdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  border-radius: 10px;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.breakdown-item:hover {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(99, 102, 241, 0.25);
+  transform: translateX(4px);
+}
+
+.breakdown-index {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.2);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.breakdown-text {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+  padding-top: 2px;
+}
+
+/* ══════════════════════════════════════════
+   Responsive
+══════════════════════════════════════════ */
+@media (max-width: 700px) {
+  .mlo-grid {
+    grid-template-columns: 1fr;
+    padding: 16px 16px 0;
+  }
+
+  .mlo-full-width,
+  .verdict-card {
+    grid-column: 1;
+  }
+
+  .mlo-header-title {
+    font-size: 1.5rem;
+  }
+
+  .final-scores-grid,
+  .delta-grid {
+    flex-direction: column;
+  }
+
+  .bar-row {
+    grid-template-columns: 70px 1fr 38px;
+  }
+}

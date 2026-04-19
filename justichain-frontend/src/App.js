@@ -15,6 +15,7 @@ import AdminCase from "./pages/AdminCase";
 // NEW PAGES
 import HearingPDF from "./pages/HearingPDF";
 import SocialPost from "./pages/SocialPost";
+import MLOutputPage from "./pages/MLOutputPage";
 
 function App() {
   const path = window.location.pathname;
@@ -49,8 +50,12 @@ function App() {
   // 🧾 Hearing PDF page (NEW)
   if (path.startsWith("/hearing-pdf/")) return <HearingPDF />;
 
+  // 🤖 ML Output Dashboard
+  if (path.startsWith("/ml-output/")) return <MLOutputPage />;
+
   // 📢 Social Media Post page (NEW)
   if (path.startsWith("/social-post/")) return <SocialPost />;
+
 
   // 🛡️ Admin Review
   if (path.startsWith("/admin/case/")) return <AdminCase />;

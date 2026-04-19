@@ -57,13 +57,13 @@ app.use("/uploads", express.static("uploads"));
 // DATABASE
 // =========================
 
-mongoose.connect("mongodb://127.0.0.1:27017/justichain1")
-.then(() => {
-  console.log("✅ MongoDB Connected");
-})
-.catch(err => {
-  console.error("❌ MongoDB Error:", err);
-});
+mongoose.connect("mongodb://127.0.0.1:27017/justichain_test")
+  .then(() => {
+    console.log("✅ MongoDB Connected");
+  })
+  .catch(err => {
+    console.error("❌ MongoDB Error:", err);
+  });
 
 
 // =========================

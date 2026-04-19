@@ -13,6 +13,10 @@ function PoliceDashboard() {
   // 🔹 TAB STATE
   const [activeTab, setActiveTab] = useState("assign");
 
+  // 🔥 NEW STATES (ADDED)
+  const [selectedCase, setSelectedCase] = useState(null);
+  const [evidenceList, setEvidenceList] = useState([]);
+
   /* =========================
      AUTH + LOAD CASES
   ========================= */
@@ -109,6 +113,41 @@ function PoliceDashboard() {
   };
 
   /* =========================
+     🔥 LOAD EVIDENCE (NEW)
+  ========================= */
+  const loadEvidence = async (id) => {
+    try {
+      const res = await axios.get(
+        `http://localhost:5000/api/police/case-evidence/${id}`,
+        { withCredentials: true }
+      );
+
+      setEvidenceList(res.data);
+      setSelectedCase(id);
+      setActiveTab("evidence");
+    } catch {
+      alert("Failed to load evidence");
+    }
+  };
+
+  /* =========================
+     🔥 VERIFY EVIDENCE (NEW)
+  ========================= */
+  const verifyEvidence = async (id, status) => {
+    try {
+      await axios.post(
+        "http://localhost:5000/api/police/verify-evidence",
+        { evidenceId: id, status },
+        { withCredentials: true }
+      );
+
+      loadEvidence(selectedCase);
+    } catch {
+      alert("Verification failed");
+    }
+  };
+
+  /* =========================
      RENDER
   ========================= */
   return (
@@ -125,7 +164,6 @@ function PoliceDashboard() {
         </span>
 
         <div className="nav-links">
-        
           <span
             className={activeTab === "cases" ? "active" : ""}
             onClick={() => setActiveTab("cases")}
@@ -153,9 +191,6 @@ function PoliceDashboard() {
       <div className="dashboard-container">
         {message && <p className="success">{message}</p>}
 
-        
-
-        
         {/* MY CASES */}
         {activeTab === "cases" && (
           <>
@@ -169,11 +204,63 @@ function PoliceDashboard() {
                 <br />
                 Status: {c.status}
                 <br /><br />
+
                 <button onClick={() => enterCourtroom(c.caseId)}>
                   Enter Courtroom
                 </button>
+
+                {/* 🔥 NEW BUTTON */}
+                <button onClick={() => loadEvidence(c.caseId)}>
+                  View Evidence
+                </button>
               </div>
             ))}
+          </>
+        )}
+
+        {/* 🔥 NEW EVIDENCE TAB */}
+        {activeTab === "evidence" && (
+          <>
+            <h3>Evidence for Case: {selectedCase}</h3>
+
+            {evidenceList.length === 0 && <p>No evidence found</p>}
+
+            {evidenceList.map((e) => (
+              <div key={e._id} className="case-card">
+
+                <b>{e.description}</b><br />
+                Type: {e.type}<br />
+                Uploaded By: {e.uploaderRole}<br />
+                Status: {e.status}<br />
+
+                <p>AI Score: {e.mlScores?.finalEvidenceScore || 0}</p>
+
+                {e.filePath && (
+                  <a href={`http://localhost:5000/${e.filePath}`} target="_blank">
+                    View File
+                  </a>
+                )}
+
+                <br /><br />
+
+                <button onClick={() => verifyEvidence(e._id, "VERIFIED")}>
+                  ✔ Verify
+                </button>
+
+                <button onClick={() => verifyEvidence(e._id, "REJECTED")}>
+                  ❌ Reject
+                </button>
+
+                <button onClick={() => verifyEvidence(e._id, "SUSPICIOUS")}>
+                  ⚠ Suspicious
+                </button>
+
+              </div>
+            ))}
+
+            <button onClick={() => setActiveTab("cases")}>
+              ⬅ Back
+            </button>
           </>
         )}
       </div>
